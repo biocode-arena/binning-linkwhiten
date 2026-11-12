@@ -1,0 +1,26 @@
+{
+  "flow_has_accent_key": true,
+  "flow_stage_count": 12,
+  "flow_stage_titles": [
+    "Encode contigs and load depth",
+    "Whiten and project profiles",
+    "Model depth and noise",
+    "Group read-linked contigs",
+    "Seed cluster centres",
+    "Reassign groups",
+    "Merge compatible centres",
+    "Prune centres and outliers",
+    "Split depth modes",
+    "Split composition modes",
+    "Reassign linked contigs",
+    "Write bin assignments"
+  ],
+  "tool": "LinkWhiten",
+  "category": "binning",
+  "ontology_task": "binning-v2",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 41,
+  "tool_method_count": 14,
+  "ontology_outside_count": 8,
+  "ontology_alt": "LinkWhiten ranks 11 of 24 in binning (Combined 58.0, SOTA baseline 62.0). It uses 14 ontology methods; 8 are outside the reference library (6 textbook, 1 none recorded, 1 published in field)."
+}

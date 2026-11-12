@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="1713" viewBox="0 0 480 1713" font-family="Inter, -apple-system, BlinkMacSystemFont, &#x27;Segoe UI&#x27;, Roboto, &#x27;Helvetica Neue&#x27;, Arial, &#x27;Liberation Sans&#x27;, sans-serif" role="img" aria-labelledby="figure-title figure-description">
+<title id="figure-title">How LinkWhiten works</title>
+<desc id="figure-description">LinkWhiten, binning: 12 stages of the default run, with code evidence.</desc>
+<rect x="0.5" y="0.5" width="479" height="1712" fill="#ffffff" stroke="#d5dde1" rx="8"/>
+<text x="16" y="29.4" font-size="15" fill="#202c3a" font-weight="600">LinkWhiten</text>
+<text x="16" y="49.32" font-size="12" fill="#56657a">binning · default run as benchmarked</text>
+<defs><marker id="arrow" markerWidth="7" markerHeight="6" refX="7" refY="3" orient="auto" markerUnits="userSpaceOnUse"><path d="M0,0 L7,3 L0,6 Z" fill="#56657a"/></marker></defs>
+<rect x="8" y="769" width="464" height="238" fill="#edf2f3" rx="6" data-loop="0"/>
+<rect x="8" y="1140" width="464" height="125" fill="#edf2f3" rx="6" data-loop="1"/>
+<path d="M240,297 V321" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,410 V434" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,523 V547" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,636 V660" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,749 V797" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,886 V910" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,999 V1031" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1120 V1168" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1257 V1289" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1378 V1402" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1491 V1515" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M240,1601 V1625" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M137,112 H28 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="contigs"/>
+<path d="M359,112 H28 V208" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-first-input="depth"/>
+<path d="M248,184 V198 H10 V591.5 H16" fill="none" stroke="#56657a" stroke-width="1.5" marker-end="url(#arrow)" data-late-input="bams"/>
+<rect x="34" y="775" width="203.742" height="16" fill="#edf2f3"/>
+<path d="M27,780 A6,6 0 1,0 28,785 M27,780 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="786.96" font-size="11" fill="#56657a">Up to 16 rounds; stop if labels settle</text>
+<rect x="34" y="1146" width="175.829" height="16" fill="#edf2f3"/>
+<path d="M27,1151 A6,6 0 1,0 28,1156 M27,1151 l-4,-1 m4,1 l-1,4" fill="none" stroke="#56657a" stroke-width="1.2"/>
+<text x="36" y="1157.96" font-size="11" fill="#56657a">Up to 3 rounds; stop if no splits</text>
+<g data-stage="profiles">
+<rect x="16" y="208" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="227.96" font-size="11" fill="#56657a" font-weight="600">Composition features</text>
+<text x="28" y="250.04" font-size="14" fill="#202c3a" font-weight="600">Encode contigs and load depth</text>
+<text x="28" y="270.32" font-size="12" fill="#56657a">Load depth; square-root 136 canonical 4-mer frequencies shrunk</text>
+<text x="28" y="285.32" font-size="12" fill="#56657a">toward the mean with an 80 bp prior.</text>
+</g>
+<g data-stage="projection">
+<rect x="16" y="321" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="333" width="8" height="8" transform="rotate(45 32 337)" fill="#D55E00"/>
+<text x="40" y="340.96" font-size="11" fill="#56657a" font-weight="600">Composition features · Noise model</text>
+<text x="28" y="363.04" font-size="14" fill="#202c3a" font-weight="600">Whiten and project profiles</text>
+<text x="28" y="383.32" font-size="12" fill="#56657a">Whiten segment residuals (isotropic fallback); project between-contig</text>
+<text x="28" y="398.32" font-size="12" fill="#56657a">covariance onto 20–48 axes.</text>
+</g>
+<g data-stage="depth_model">
+<rect x="16" y="434" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="446" width="8" height="8" transform="rotate(45 32 450)" fill="#D55E00"/>
+<text x="40" y="453.96" font-size="11" fill="#56657a" font-weight="600">Coverage features · Noise model</text>
+<text x="28" y="476.04" font-size="14" fill="#202c3a" font-weight="600">Model depth and noise</text>
+<text x="28" y="496.32" font-size="12" fill="#56657a">Use log(depth + 0.2) and sampling noise; differential mode needs &gt;1</text>
+<text x="28" y="511.32" font-size="12" fill="#56657a">sample and profile variance &gt;0.04.</text>
+</g>
+<g data-stage="links">
+<rect x="16" y="547" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<rect x="28" y="559" width="8" height="8" transform="rotate(45 32 563)" fill="#D55E00"/>
+<text x="40" y="566.96" font-size="11" fill="#56657a" font-weight="600">Auxiliary evidence · If BAMs exist</text>
+<text x="28" y="589.04" font-size="14" fill="#202c3a" font-weight="600">Group read-linked contigs</text>
+<text x="28" y="609.32" font-size="12" fill="#56657a">Use ≥3 end-pair links (MAPQ ≥30, 1.5 kb windows); union by support</text>
+<text x="28" y="624.32" font-size="12" fill="#56657a">with depth and composition gates.</text>
+</g>
+<g data-stage="seed">
+<rect x="16" y="660" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="679.96" font-size="11" fill="#56657a" font-weight="600">Clustering core</text>
+<text x="28" y="702.04" font-size="14" fill="#202c3a" font-weight="600">Seed cluster centres</text>
+<text x="28" y="722.32" font-size="12" fill="#56657a">Process long groups by mass; join gated centres among 12 neighbours</text>
+<text x="28" y="737.32" font-size="12" fill="#56657a">plus new centres, or start one.</text>
+</g>
+<g data-stage="assign">
+<rect x="16" y="797" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="809" width="8" height="8" transform="rotate(45 32 813)" fill="#D55E00"/>
+<text x="40" y="816.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
+<text x="28" y="839.04" font-size="14" fill="#202c3a" font-weight="600">Reassign groups</text>
+<text x="28" y="859.32" font-size="12" fill="#56657a">Score 24 centres: scaled composition + 0.4 shape + 0.14 amount; add</text>
+<text x="28" y="874.32" font-size="12" fill="#56657a">mass prior and robustly refit.</text>
+</g>
+<g data-stage="merge">
+<rect x="16" y="910" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="922" width="8" height="8" transform="rotate(45 32 926)" fill="#D55E00"/>
+<text x="40" y="929.96" font-size="11" fill="#56657a" font-weight="600">Coverage features · Refinement</text>
+<text x="28" y="952.04" font-size="14" fill="#202c3a" font-weight="600">Merge compatible centres</text>
+<text x="28" y="972.32" font-size="12" fill="#56657a">Test 28 nearby centres with pooled diagonal Gaussians; merge if</text>
+<text x="28" y="987.32" font-size="12" fill="#56657a">penalised gain &lt;0 and depth gates pass.</text>
+</g>
+<g data-stage="prune">
+<rect x="16" y="1031" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1050.96" font-size="11" fill="#56657a" font-weight="600">Refinement</text>
+<text x="28" y="1073.04" font-size="14" fill="#202c3a" font-weight="600">Prune centres and outliers</text>
+<text x="28" y="1093.32" font-size="12" fill="#56657a">Keep centres ≥70 kb (or largest); reassign/merge ≤4 rounds;</text>
+<text x="28" y="1108.32" font-size="12" fill="#56657a">unassign groups &lt;20 kb with cost &gt;14.</text>
+</g>
+<g data-stage="depth_split">
+<rect x="16" y="1168" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<rect x="28" y="1180" width="8" height="8" transform="rotate(45 32 1184)" fill="#D55E00"/>
+<text x="40" y="1187.96" font-size="11" fill="#56657a" font-weight="600">Refinement</text>
+<text x="28" y="1210.04" font-size="14" fill="#202c3a" font-weight="600">Split depth modes</text>
+<text x="28" y="1230.32" font-size="12" fill="#56657a">For bins ≥300 kb with ≥12 groups, test noise-aware two-Gaussian</text>
+<text x="28" y="1245.32" font-size="12" fill="#56657a">fits; require gain ≥6 and separation ≥7.</text>
+</g>
+<g data-stage="comp_split">
+<rect x="16" y="1289" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1308.96" font-size="11" fill="#56657a" font-weight="600">If not differential</text>
+<text x="28" y="1331.04" font-size="14" fill="#202c3a" font-weight="600">Split composition modes</text>
+<text x="28" y="1351.32" font-size="12" fill="#56657a">Up to 2 rounds: test two Gaussians on 2–8 axes in bins ≥500 kb;</text>
+<text x="28" y="1366.32" font-size="12" fill="#56657a">require gain ≥12 and separation ≥9.</text>
+</g>
+<g data-stage="vote">
+<rect x="16" y="1402" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6" stroke-dasharray="4 3"/>
+<text x="28" y="1421.96" font-size="11" fill="#56657a" font-weight="600">Refinement · If links exist</text>
+<text x="28" y="1444.04" font-size="14" fill="#202c3a" font-weight="600">Reassign linked contigs</text>
+<text x="28" y="1464.32" font-size="12" fill="#56657a">Up to 2 rounds: contigs ≤20 kb join bins ≥70 kb with ≥8 votes and</text>
+<text x="28" y="1479.32" font-size="12" fill="#56657a">≥85 % support, subject to score gates.</text>
+</g>
+<g data-stage="output">
+<rect x="16" y="1515" width="448" height="86" fill="#ffffff" stroke="#c3ccd2" rx="6"/>
+<text x="28" y="1536.04" font-size="14" fill="#202c3a" font-weight="600">Write bin assignments</text>
+<text x="28" y="1556.32" font-size="12" fill="#56657a">Write assigned contigs as TSV; if none remain, assign the longest</text>
+<text x="28" y="1571.32" font-size="12" fill="#56657a">contig; empty input gives empty output.</text>
+<text x="28" y="1585.96" font-size="11" fill="#56657a">Drops: remaining unassigned contigs</text>
+</g>
+<g data-input="contigs">
+<rect x="32" y="64" width="210" height="48" fill="#edf2f3" rx="6"/>
+<text x="137" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Contigs</text>
+<text x="137" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">FASTA</text>
+</g>
+<g data-input="depth">
+<rect x="254" y="64" width="210" height="48" fill="#edf2f3" rx="6"/>
+<text x="359" y="84.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Depth table</text>
+<text x="359" y="101.96" font-size="11" fill="#56657a" text-anchor="middle">mean, variance per sample</text>
+</g>
+<g data-input="bams">
+<rect x="32" y="136" width="432" height="48" fill="#edf2f3" rx="6"/>
+<text x="248" y="156.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">BAM manifest</text>
+<text x="248" y="173.96" font-size="11" fill="#56657a" text-anchor="middle">BAM paths or -</text>
+</g>
+<g>
+<rect x="16" y="1625" width="448" height="48" fill="none" rx="6" stroke="#202c3a" stroke-width="1.5"/>
+<text x="240" y="1645.68" font-size="13" fill="#202c3a" font-weight="600" text-anchor="middle">Contig bins</text>
+<text x="240" y="1662.96" font-size="11" fill="#56657a" text-anchor="middle">TSV: contig and bin</text>
+</g>
+<rect x="16" y="1691" width="8" height="8" transform="rotate(45 20 1695)" fill="#D55E00"/>
+<text x="30" y="1698.96" font-size="11" fill="#56657a">step uses a method outside the reference library (figure 2)</text>
+</svg>
