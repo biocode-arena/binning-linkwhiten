@@ -71,8 +71,8 @@
 <rect x="28" y="809" width="8" height="8" transform="rotate(45 32 813)" fill="#D55E00"/>
 <text x="40" y="816.96" font-size="11" fill="#56657a" font-weight="600">Noise model · Distance</text>
 <text x="28" y="839.04" font-size="14" fill="#202c3a" font-weight="600">Reassign groups</text>
-<text x="28" y="859.32" font-size="12" fill="#56657a">Score 24 centres: scaled composition + 0.4 shape + 0.14 amount; add</text>
-<text x="28" y="874.32" font-size="12" fill="#56657a">mass prior and robustly refit.</text>
+<text x="28" y="859.32" font-size="12" fill="#56657a">Score 24 centres: scaled composition and depth errors (0.4 profile,</text>
+<text x="28" y="874.32" font-size="12" fill="#56657a">0.14 shift); add mass prior; robust refit.</text>
 </g>
 <g data-stage="merge">
 <rect x="16" y="910" width="448" height="89" fill="#ffffff" stroke="#c3ccd2" rx="6"/>

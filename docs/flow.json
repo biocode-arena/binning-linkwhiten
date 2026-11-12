@@ -335,7 +335,7 @@
     {
       "id": "assign",
       "title": "Reassign groups",
-      "detail": "Score 24 centres: scaled composition + 0.4 shape + 0.14 amount; add mass prior and robustly refit.",
+      "detail": "Score 24 centres: scaled composition and depth errors (0.4 profile, 0.14 shift); add mass prior; robust refit.",
       "methods": [
         "noise_model/composition_uncertainty/length_dependent_variance",
         "distance/noise_normalised_statistic/variance_weighted_sum"

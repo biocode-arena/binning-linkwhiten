@@ -22,13 +22,12 @@ Rank 11 of 24 in the binning Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How LinkWhiten works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot. ◆ step uses a method outside the reference library (figure 2).*
 
-A C++ extractor counts the 136 canonical tetranucleotides for each contig and for contig segments (halves below 20 kb, pieces of about 10 kb above, at most 20 per contig).
-Python shrinks each profile toward the assembly mean, takes square roots, whitens with the within-contig segment covariance, and keeps 20 to 48 directions with strong between-contig variance.
-Depth enters as log(mean + 0.2), split into a shared shift and a per-sample shape, with the depth table variance as uncertainty.
-A small BGZF/BAM/BAI reader counts outward-facing mate pairs with MAPQ of at least 30 near contig ends, and a union step joins contigs only when composition and depth agree.
-Contigs of at least 10 kb seed centers.
-Iterative assignment through a nearest-neighbor tree and an information-criterion merge sets the bins.
-Later steps split bins with a second depth or composition mode, drop bins below 70 kb, and move short outliers by read-link votes.
+- Whiten square-root tetranucleotide profiles with within-contig segment covariance, retaining 20 to 48 directions
+- Model depth as log(mean + 0.2), split into a shared shift and per-sample shape with depth variance as uncertainty
+- Join contigs by outward-facing mate links with MAPQ of at least 30 only when composition and depth agree
+- Assign contigs iteratively through a nearest-neighbor tree from centers seeded by contigs of at least 10 kb
+- Merge bins using an information criterion
+- Drop bins below 70 kb
 
 ## Design compared with established tools
 
